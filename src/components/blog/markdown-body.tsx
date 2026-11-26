@@ -5,10 +5,14 @@ import rehypeHighlight from "rehype-highlight"
 import rehypeRaw from "rehype-raw"
 import CodeBlock from "@/components/blog/code-block"
 import WebhookSteps from "@/components/blog/webhook-steps"
+import PollingVsWebhook from "@/components/blog/polling-vs-webhook"
 import { instrumentSerif } from "@/lib/fonts"
 
 const MarkdownBody = memo(function MarkdownBody({ content, isDark }: { content: string; isDark: boolean }) {
-  const embeds = { "webhook-steps": () => <WebhookSteps isDark={isDark} /> } as Components
+  const embeds = {
+    "webhook-steps": () => <WebhookSteps isDark={isDark} />,
+    "polling-vs-webhook": () => <PollingVsWebhook isDark={isDark} />,
+  } as Components
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -53,7 +57,8 @@ const MarkdownBody = memo(function MarkdownBody({ content, isDark }: { content: 
         ),
         p: ({ children, node }) => {
           const only = node?.children.filter(c => c.type !== "text" || c.value.trim())
-          if (only?.length === 1 && only[0].type === "element" && only[0].tagName === "webhook-steps") return children
+          if (only?.length === 1 && only[0].type === "element" && Object.hasOwn(embeds, only[0].tagName))
+            return children
           return <p className="mb-8 text-lg leading-relaxed font-normal antialiased md:text-xl">{children}</p>
         },
         blockquote: ({ children }) => (
