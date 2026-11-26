@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Check, CornerDownRight, Play, RotateCcw, SkipForward, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { instrumentSerif } from "@/lib/fonts"
 
 type Outcome = "pass" | "skip" | "fail" | "handled"
 
@@ -181,13 +180,13 @@ export default function WebhookSteps({ isDark }: { isDark: boolean }) {
   return (
     <figure
       className={cn(
-        "not-prose my-12 rounded-xl border p-5 md:p-7",
+        "not-prose my-12 rounded-xl border p-5 font-mono md:p-7",
         isDark ? "border-neutral-800 bg-white/[0.02]" : "border-neutral-200 bg-neutral-50/60",
       )}
       aria-label="Interactive diagram of the five steps to integrate a webhook"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <figcaption className={cn(instrumentSerif.className, "text-2xl", isDark ? "text-white" : "text-neutral-900")}>
+        <figcaption className={cn("text-lg font-medium", isDark ? "text-white" : "text-neutral-900")}>
           Five steps for every webhook
         </figcaption>
         <button
@@ -309,7 +308,7 @@ export default function WebhookSteps({ isDark }: { isDark: boolean }) {
           <p className={cn("mb-2 text-xs font-medium tracking-wider uppercase", accent)}>
             Step {activeStep + 1} · {steps[activeStep].title}
           </p>
-          <p className={cn("text-base leading-relaxed", isDark ? "text-neutral-300" : "text-neutral-700")}>
+          <p className={cn("text-sm leading-relaxed", isDark ? "text-neutral-300" : "text-neutral-700")}>
             {steps[activeStep].body}
           </p>
         </div>
@@ -329,7 +328,7 @@ export default function WebhookSteps({ isDark }: { isDark: boolean }) {
           {done && (
             <p
               className={cn(
-                "animate-fade-up mt-3 border-t pt-3 font-sans text-sm motion-reduce:animate-none",
+                "animate-fade-up mt-3 border-t pt-3 text-sm motion-reduce:animate-none",
                 line,
                 scenario.ok ? "text-emerald-500" : "text-rose-500",
               )}
