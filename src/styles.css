@@ -37,6 +37,14 @@
   --color-hairline: var(--hairline);
   --font-sans: var(--font-newsreader);
   --font-ui: "Instrument Sans", sans-serif;
+  --animate-fade-up: fade-up 300ms ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {

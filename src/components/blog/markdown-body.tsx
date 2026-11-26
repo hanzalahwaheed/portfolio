@@ -1,17 +1,20 @@
 import { memo } from "react"
-import ReactMarkdown from "react-markdown"
+import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeHighlight from "rehype-highlight"
 import rehypeRaw from "rehype-raw"
 import CodeBlock from "@/components/blog/code-block"
+import WebhookSteps from "@/components/blog/webhook-steps"
 import { instrumentSerif } from "@/lib/fonts"
 
 const MarkdownBody = memo(function MarkdownBody({ content, isDark }: { content: string; isDark: boolean }) {
+  const embeds = { "webhook-steps": () => <WebhookSteps isDark={isDark} /> } as Components
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeRaw, rehypeHighlight]}
       components={{
+        ...embeds,
         h1: ({ children }) => (
           <h2
             className={`${instrumentSerif.className} my-8 scroll-mt-24 text-4xl leading-tight font-bold tracking-tight md:text-5xl ${
@@ -48,9 +51,11 @@ const MarkdownBody = memo(function MarkdownBody({ content, isDark }: { content: 
             {children}
           </h4>
         ),
-        p: ({ children }) => (
-          <p className="mb-8 text-lg leading-relaxed font-normal antialiased md:text-xl">{children}</p>
-        ),
+        p: ({ children, node }) => {
+          const only = node?.children.filter(c => c.type !== "text" || c.value.trim())
+          if (only?.length === 1 && only[0].type === "element" && only[0].tagName === "webhook-steps") return children
+          return <p className="mb-8 text-lg leading-relaxed font-normal antialiased md:text-xl">{children}</p>
+        },
         blockquote: ({ children }) => (
           <blockquote
             className={`${instrumentSerif.className} my-10 border-l-4 pl-6 text-xl leading-relaxed italic ${
