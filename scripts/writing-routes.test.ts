@@ -51,8 +51,8 @@ const [{ Route: OpenGraphImageRoute }, { Route: TwitterImageRoute }, { Route: Si
 
 WritingIndexRoute.update({ id: "/writing/", path: "/", getParentRoute: () => ({}) } as any)
 WritingPostRoute.update({ id: "/writing/$slug", path: "/$slug", getParentRoute: () => ({}) } as any)
-Object.assign(WritingIndexRoute, { id: "/writing/" })
-Object.assign(WritingPostRoute, { id: "/writing/$slug" })
+Object.defineProperty(WritingIndexRoute, "id", { value: "/writing/" })
+Object.defineProperty(WritingPostRoute, "id", { value: "/writing/$slug" })
 
 const post: BlogPost = {
   id: "0198f3b5-3b2c-7a39-b6de-7e851b4c82d0",
@@ -110,11 +110,7 @@ function renderComponent(element: ReactElement) {
 
 function renderRoute(route: any, loaderData: unknown) {
   return renderToStaticMarkup(
-    createElement(
-      RouterContextProvider,
-      { router: routerFor(loaderData) },
-      createElement(route.options.component),
-    ),
+    createElement(RouterContextProvider, { router: routerFor(loaderData) }, createElement(route.options.component)),
   )
 }
 
