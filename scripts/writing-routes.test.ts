@@ -9,6 +9,7 @@ import FavReads from "@/components/fav-reads"
 import Navbar from "@/components/navbar"
 import { MinimalBlogContent } from "@/components/blog/minimal-blog-content"
 import type { BlogPost, BlogPostSummary } from "@/lib/blogs"
+import { legacyBlogsRedirectUrl } from "@/start"
 
 let postResult: BlogPost | null = null
 let postsResult: BlogPostSummary[] = []
@@ -136,6 +137,23 @@ test("legacy blog routes preserve the complete destination", () => {
     })
     assert.equal(response.status, 301)
     assert.equal(response.headers.get("Location"), `${destination}?preview=1#share`)
+  }
+})
+
+test("legacy blog requests redirect once, including trailing slashes", () => {
+  const origin = "https://example.com"
+  for (const [path, destination] of [
+    ["/blogs", "/writing"],
+    ["/blogs/", "/writing"],
+    ["/blogs/?tag=react", "/writing?tag=react"],
+    ["/blogs/useful-post", "/writing/useful-post"],
+    ["/blogs/useful-post/", "/writing/useful-post"],
+    ["/blogs/useful-post/opengraph-image?v=2", "/writing/useful-post/opengraph-image?v=2"],
+  ]) {
+    assert.equal(legacyBlogsRedirectUrl(`${origin}${path}`)?.href, `${origin}${destination}`, path)
+  }
+  for (const path of ["/", "/writing", "/blogsx", "/admin/blogs"]) {
+    assert.equal(legacyBlogsRedirectUrl(`${origin}${path}`), null, path)
   }
 })
 
