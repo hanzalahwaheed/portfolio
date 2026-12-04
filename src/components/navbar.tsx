@@ -61,18 +61,18 @@ const Navbar = () => {
               Builds
             </button>
             <NextLink
-              href="/blogs"
+              href="/writing"
               target="_blank"
               className="cursor-pointer font-medium text-white transition-colors duration-200 hover:text-[#e8d9b8]"
             >
-              Blogs
+              Writing
             </NextLink>
             <button
               type="button"
               onClick={() => scrollToSection("fav-reads")}
               className="cursor-pointer font-medium text-white transition-colors duration-200 hover:text-[#e8d9b8]"
             >
-              Fav Reads
+              Reading
             </button>
             <NextLink
               href="/resume"

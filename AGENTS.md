@@ -33,7 +33,7 @@ There is no general test runner. Run `node --import tsx --test scripts/hero-refr
 
 ### Routing (`src/routes/`)
 
-File-based routes compile into `src/routeTree.gen.ts` (generated and tracked — never edit by hand; ESLint ignores it). Route entry is `src/router.tsx`; the document shell is `src/routes/__root.tsx`. Dotted filenames map to path segments: `blogs.$slug.tsx` → `/blogs/:slug`, `admin.edit.$id.tsx` → `/admin/edit/:id`. Bracketed literal dots like `sitemap[.]xml.ts` produce `/sitemap.xml`.
+File-based routes compile into `src/routeTree.gen.ts` (generated and tracked — never edit by hand; ESLint ignores it). Route entry is `src/router.tsx`; the document shell is `src/routes/__root.tsx`. Dotted filenames map to path segments: `writing.$slug.tsx` → `/writing/:slug`, `admin.edit.$id.tsx` → `/admin/edit/:id`. Bracketed literal dots like `sitemap[.]xml.ts` produce `/sitemap.xml`.
 
 Two kinds of route files:
 

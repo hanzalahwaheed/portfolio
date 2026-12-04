@@ -9,7 +9,7 @@ const twitterHandle = "@waheed_hanzalah"
 const absoluteUrl = (path: string) =>
   path.startsWith("http") ? path : `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`
 
-export const Route = createFileRoute("/blogs/$slug")({
+export const Route = createFileRoute("/writing/$slug")({
   loader: async ({ params }) => {
     const post = await getPost({ data: { slug: params.slug } })
     if (!post || !post.published) {
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blogs/$slug")({
     if (!loaderData) return {}
     const description = toMetaDescription(loaderData.excerpt?.trim() || loaderData.content)
     const pageTitle = `${loaderData.title} | ${authorName}`
-    const canonical = absoluteUrl(`/blogs/${loaderData.slug}`)
-    const ogImage = absoluteUrl(`/blogs/${loaderData.slug}/opengraph-image`)
+    const canonical = absoluteUrl(`/writing/${loaderData.slug}`)
+    const ogImage = absoluteUrl(`/writing/${loaderData.slug}/opengraph-image`)
     const publishedTime = loaderData.publishedAt ? new Date(loaderData.publishedAt).toISOString() : undefined
     const modifiedTime = loaderData.updatedAt ? new Date(loaderData.updatedAt).toISOString() : undefined
     return {
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/blogs/$slug")({
         { name: "twitter:creator", content: twitterHandle },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: description },
-        { name: "twitter:image", content: absoluteUrl(`/blogs/${loaderData.slug}/twitter-image`) },
+        { name: "twitter:image", content: absoluteUrl(`/writing/${loaderData.slug}/twitter-image`) },
         { name: "twitter:image:alt", content: loaderData.title },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -58,13 +58,13 @@ export const Route = createFileRoute("/blogs/$slug")({
 function BlogPostPage() {
   const post = Route.useLoaderData()
   const description = toMetaDescription(post.excerpt?.trim() || post.content)
-  const url = absoluteUrl(`/blogs/${post.slug}`)
+  const url = absoluteUrl(`/writing/${post.slug}`)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description,
-    image: [absoluteUrl(post.coverImage ? post.coverImage : `/blogs/${post.slug}/opengraph-image`)],
+    image: [absoluteUrl(post.coverImage ? post.coverImage : `/writing/${post.slug}/opengraph-image`)],
     datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
     dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
     author: {

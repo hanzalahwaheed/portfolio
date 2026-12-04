@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { getPost } from "@/lib/blogs"
 
-export const Route = createFileRoute("/blogs/$slug/opengraph-image")({
+export const Route = createFileRoute("/writing/$slug/opengraph-image")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {

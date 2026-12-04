@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { getPost } from "@/lib/blogs"
 
-export const Route = createFileRoute("/blogs/$slug/twitter-image")({
+export const Route = createFileRoute("/writing/$slug/twitter-image")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {

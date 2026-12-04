@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WritingRouteImport } from './routes/writing'
 import { Route as TwitterImageRouteImport } from './routes/twitter-image'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -16,19 +17,25 @@ import { Route as ResumeInRouteImport } from './routes/resume-in'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as OpengraphImageRouteImport } from './routes/opengraph-image'
 import { Route as CvRouteImport } from './routes/cv'
-import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
-import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
+import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
+import { Route as BlogsSplatRouteImport } from './routes/blogs.$'
 import { Route as ApiUploadRouteImport } from './routes/api.upload'
 import { Route as ApiGithubLatestContributionsRouteImport } from './routes/api.github-latest-contributions'
 import { Route as ApiGithubContributionsRouteImport } from './routes/api.github-contributions'
 import { Route as AdminNewRouteImport } from './routes/admin.new'
-import { Route as BlogsSlugTwitterImageRouteImport } from './routes/blogs.$slug.twitter-image'
-import { Route as BlogsSlugOpengraphImageRouteImport } from './routes/blogs.$slug.opengraph-image'
+import { Route as WritingSlugTwitterImageRouteImport } from './routes/writing.$slug.twitter-image'
+import { Route as WritingSlugOpengraphImageRouteImport } from './routes/writing.$slug.opengraph-image'
 import { Route as AdminEditIdRouteImport } from './routes/admin.edit.$id'
 
+const WritingRoute = WritingRouteImport.update({
+  id: '/writing',
+  path: '/writing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TwitterImageRoute = TwitterImageRouteImport.update({
   id: '/twitter-image',
   path: '/twitter-image',
@@ -64,11 +71,6 @@ const CvRoute = CvRouteImport.update({
   path: '/cv',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogsRoute = BlogsRouteImport.update({
-  id: '/blogs',
-  path: '/blogs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -79,15 +81,25 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogsIndexRoute = BlogsIndexRouteImport.update({
+const WritingIndexRoute = WritingIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => BlogsRoute,
+  getParentRoute: () => WritingRoute,
 } as any)
-const BlogsSlugRoute = BlogsSlugRouteImport.update({
+const BlogsIndexRoute = BlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => BlogsRoute,
+  getParentRoute: () => WritingRoute,
+} as any)
+const BlogsSplatRoute = BlogsSplatRouteImport.update({
+  id: '/blogs/$',
+  path: '/blogs/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUploadRoute = ApiUploadRouteImport.update({
   id: '/api/upload',
@@ -110,16 +122,17 @@ const AdminNewRoute = AdminNewRouteImport.update({
   path: '/new',
   getParentRoute: () => AdminRoute,
 } as any)
-const BlogsSlugTwitterImageRoute = BlogsSlugTwitterImageRouteImport.update({
+const WritingSlugTwitterImageRoute = WritingSlugTwitterImageRouteImport.update({
   id: '/twitter-image',
   path: '/twitter-image',
-  getParentRoute: () => BlogsSlugRoute,
+  getParentRoute: () => WritingSlugRoute,
 } as any)
-const BlogsSlugOpengraphImageRoute = BlogsSlugOpengraphImageRouteImport.update({
-  id: '/opengraph-image',
-  path: '/opengraph-image',
-  getParentRoute: () => BlogsSlugRoute,
-} as any)
+const WritingSlugOpengraphImageRoute =
+  WritingSlugOpengraphImageRouteImport.update({
+    id: '/opengraph-image',
+    path: '/opengraph-image',
+    getParentRoute: () => WritingSlugRoute,
+  } as any)
 const AdminEditIdRoute = AdminEditIdRouteImport.update({
   id: '/edit/$id',
   path: '/edit/$id',
@@ -129,7 +142,6 @@ const AdminEditIdRoute = AdminEditIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/blogs': typeof BlogsRouteWithChildren
   '/cv': typeof CvRoute
   '/opengraph-image': typeof OpengraphImageRoute
   '/resume': typeof ResumeRoute
@@ -137,15 +149,18 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/twitter-image': typeof TwitterImageRoute
+  '/writing': typeof WritingRouteWithChildren
   '/admin/new': typeof AdminNewRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
-  '/blogs/$slug': typeof BlogsSlugRouteWithChildren
+  '/blogs/$': typeof BlogsSplatRoute
+  '/writing/$slug': typeof WritingSlugRouteWithChildren
   '/blogs/': typeof BlogsIndexRoute
+  '/writing/': typeof WritingIndexRoute
   '/admin/edit/$id': typeof AdminEditIdRoute
-  '/blogs/$slug/opengraph-image': typeof BlogsSlugOpengraphImageRoute
-  '/blogs/$slug/twitter-image': typeof BlogsSlugTwitterImageRoute
+  '/writing/$slug/opengraph-image': typeof WritingSlugOpengraphImageRoute
+  '/writing/$slug/twitter-image': typeof WritingSlugTwitterImageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -161,17 +176,18 @@ export interface FileRoutesByTo {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
-  '/blogs/$slug': typeof BlogsSlugRouteWithChildren
+  '/blogs/$': typeof BlogsSplatRoute
+  '/writing/$slug': typeof WritingSlugRouteWithChildren
   '/blogs': typeof BlogsIndexRoute
+  '/writing': typeof WritingIndexRoute
   '/admin/edit/$id': typeof AdminEditIdRoute
-  '/blogs/$slug/opengraph-image': typeof BlogsSlugOpengraphImageRoute
-  '/blogs/$slug/twitter-image': typeof BlogsSlugTwitterImageRoute
+  '/writing/$slug/opengraph-image': typeof WritingSlugOpengraphImageRoute
+  '/writing/$slug/twitter-image': typeof WritingSlugTwitterImageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/blogs': typeof BlogsRouteWithChildren
   '/cv': typeof CvRoute
   '/opengraph-image': typeof OpengraphImageRoute
   '/resume': typeof ResumeRoute
@@ -179,22 +195,24 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/twitter-image': typeof TwitterImageRoute
+  '/writing': typeof WritingRouteWithChildren
   '/admin/new': typeof AdminNewRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
-  '/blogs/$slug': typeof BlogsSlugRouteWithChildren
+  '/blogs/$': typeof BlogsSplatRoute
+  '/writing/$slug': typeof WritingSlugRouteWithChildren
   '/blogs/': typeof BlogsIndexRoute
+  '/writing/': typeof WritingIndexRoute
   '/admin/edit/$id': typeof AdminEditIdRoute
-  '/blogs/$slug/opengraph-image': typeof BlogsSlugOpengraphImageRoute
-  '/blogs/$slug/twitter-image': typeof BlogsSlugTwitterImageRoute
+  '/writing/$slug/opengraph-image': typeof WritingSlugOpengraphImageRoute
+  '/writing/$slug/twitter-image': typeof WritingSlugTwitterImageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
-    | '/blogs'
     | '/cv'
     | '/opengraph-image'
     | '/resume'
@@ -202,15 +220,18 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/twitter-image'
+    | '/writing'
     | '/admin/new'
     | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
-    | '/blogs/$slug'
+    | '/blogs/$'
+    | '/writing/$slug'
     | '/blogs/'
+    | '/writing/'
     | '/admin/edit/$id'
-    | '/blogs/$slug/opengraph-image'
-    | '/blogs/$slug/twitter-image'
+    | '/writing/$slug/opengraph-image'
+    | '/writing/$slug/twitter-image'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -226,16 +247,17 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
-    | '/blogs/$slug'
+    | '/blogs/$'
+    | '/writing/$slug'
     | '/blogs'
+    | '/writing'
     | '/admin/edit/$id'
-    | '/blogs/$slug/opengraph-image'
-    | '/blogs/$slug/twitter-image'
+    | '/writing/$slug/opengraph-image'
+    | '/writing/$slug/twitter-image'
   id:
     | '__root__'
     | '/'
     | '/admin'
-    | '/blogs'
     | '/cv'
     | '/opengraph-image'
     | '/resume'
@@ -243,21 +265,23 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/twitter-image'
+    | '/writing'
     | '/admin/new'
     | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
-    | '/blogs/$slug'
+    | '/blogs/$'
+    | '/writing/$slug'
     | '/blogs/'
+    | '/writing/'
     | '/admin/edit/$id'
-    | '/blogs/$slug/opengraph-image'
-    | '/blogs/$slug/twitter-image'
+    | '/writing/$slug/opengraph-image'
+    | '/writing/$slug/twitter-image'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
-  BlogsRoute: typeof BlogsRouteWithChildren
   CvRoute: typeof CvRoute
   OpengraphImageRoute: typeof OpengraphImageRoute
   ResumeRoute: typeof ResumeRoute
@@ -265,13 +289,23 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TwitterImageRoute: typeof TwitterImageRoute
+  WritingRoute: typeof WritingRouteWithChildren
   ApiGithubContributionsRoute: typeof ApiGithubContributionsRoute
   ApiGithubLatestContributionsRoute: typeof ApiGithubLatestContributionsRoute
   ApiUploadRoute: typeof ApiUploadRoute
+  BlogsSplatRoute: typeof BlogsSplatRoute
+  BlogsIndexRoute: typeof BlogsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/writing': {
+      id: '/writing'
+      path: '/writing'
+      fullPath: '/writing'
+      preLoaderRoute: typeof WritingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/twitter-image': {
       id: '/twitter-image'
       path: '/twitter-image'
@@ -321,13 +355,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CvRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blogs': {
-      id: '/blogs'
-      path: '/blogs'
-      fullPath: '/blogs'
-      preLoaderRoute: typeof BlogsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -342,19 +369,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writing/': {
+      id: '/writing/'
+      path: '/'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof WritingIndexRouteImport
+      parentRoute: typeof WritingRoute
+    }
     '/blogs/': {
       id: '/blogs/'
-      path: '/'
+      path: '/blogs'
       fullPath: '/blogs/'
       preLoaderRoute: typeof BlogsIndexRouteImport
-      parentRoute: typeof BlogsRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/blogs/$slug': {
-      id: '/blogs/$slug'
+    '/writing/$slug': {
+      id: '/writing/$slug'
       path: '/$slug'
-      fullPath: '/blogs/$slug'
-      preLoaderRoute: typeof BlogsSlugRouteImport
-      parentRoute: typeof BlogsRoute
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof WritingSlugRouteImport
+      parentRoute: typeof WritingRoute
+    }
+    '/blogs/$': {
+      id: '/blogs/$'
+      path: '/blogs/$'
+      fullPath: '/blogs/$'
+      preLoaderRoute: typeof BlogsSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/upload': {
       id: '/api/upload'
@@ -384,19 +425,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminNewRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/blogs/$slug/twitter-image': {
-      id: '/blogs/$slug/twitter-image'
+    '/writing/$slug/twitter-image': {
+      id: '/writing/$slug/twitter-image'
       path: '/twitter-image'
-      fullPath: '/blogs/$slug/twitter-image'
-      preLoaderRoute: typeof BlogsSlugTwitterImageRouteImport
-      parentRoute: typeof BlogsSlugRoute
+      fullPath: '/writing/$slug/twitter-image'
+      preLoaderRoute: typeof WritingSlugTwitterImageRouteImport
+      parentRoute: typeof WritingSlugRoute
     }
-    '/blogs/$slug/opengraph-image': {
-      id: '/blogs/$slug/opengraph-image'
+    '/writing/$slug/opengraph-image': {
+      id: '/writing/$slug/opengraph-image'
       path: '/opengraph-image'
-      fullPath: '/blogs/$slug/opengraph-image'
-      preLoaderRoute: typeof BlogsSlugOpengraphImageRouteImport
-      parentRoute: typeof BlogsSlugRoute
+      fullPath: '/writing/$slug/opengraph-image'
+      preLoaderRoute: typeof WritingSlugOpengraphImageRouteImport
+      parentRoute: typeof WritingSlugRoute
     }
     '/admin/edit/$id': {
       id: '/admin/edit/$id'
@@ -420,36 +461,36 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
-interface BlogsSlugRouteChildren {
-  BlogsSlugOpengraphImageRoute: typeof BlogsSlugOpengraphImageRoute
-  BlogsSlugTwitterImageRoute: typeof BlogsSlugTwitterImageRoute
+interface WritingSlugRouteChildren {
+  WritingSlugOpengraphImageRoute: typeof WritingSlugOpengraphImageRoute
+  WritingSlugTwitterImageRoute: typeof WritingSlugTwitterImageRoute
 }
 
-const BlogsSlugRouteChildren: BlogsSlugRouteChildren = {
-  BlogsSlugOpengraphImageRoute: BlogsSlugOpengraphImageRoute,
-  BlogsSlugTwitterImageRoute: BlogsSlugTwitterImageRoute,
+const WritingSlugRouteChildren: WritingSlugRouteChildren = {
+  WritingSlugOpengraphImageRoute: WritingSlugOpengraphImageRoute,
+  WritingSlugTwitterImageRoute: WritingSlugTwitterImageRoute,
 }
 
-const BlogsSlugRouteWithChildren = BlogsSlugRoute._addFileChildren(
-  BlogsSlugRouteChildren,
+const WritingSlugRouteWithChildren = WritingSlugRoute._addFileChildren(
+  WritingSlugRouteChildren,
 )
 
-interface BlogsRouteChildren {
-  BlogsSlugRoute: typeof BlogsSlugRouteWithChildren
-  BlogsIndexRoute: typeof BlogsIndexRoute
+interface WritingRouteChildren {
+  WritingSlugRoute: typeof WritingSlugRouteWithChildren
+  WritingIndexRoute: typeof WritingIndexRoute
 }
 
-const BlogsRouteChildren: BlogsRouteChildren = {
-  BlogsSlugRoute: BlogsSlugRouteWithChildren,
-  BlogsIndexRoute: BlogsIndexRoute,
+const WritingRouteChildren: WritingRouteChildren = {
+  WritingSlugRoute: WritingSlugRouteWithChildren,
+  WritingIndexRoute: WritingIndexRoute,
 }
 
-const BlogsRouteWithChildren = BlogsRoute._addFileChildren(BlogsRouteChildren)
+const WritingRouteWithChildren =
+  WritingRoute._addFileChildren(WritingRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
-  BlogsRoute: BlogsRouteWithChildren,
   CvRoute: CvRoute,
   OpengraphImageRoute: OpengraphImageRoute,
   ResumeRoute: ResumeRoute,
@@ -457,9 +498,12 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TwitterImageRoute: TwitterImageRoute,
+  WritingRoute: WritingRouteWithChildren,
   ApiGithubContributionsRoute: ApiGithubContributionsRoute,
   ApiGithubLatestContributionsRoute: ApiGithubLatestContributionsRoute,
   ApiUploadRoute: ApiUploadRoute,
+  BlogsSplatRoute: BlogsSplatRoute,
+  BlogsIndexRoute: BlogsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -59,7 +59,7 @@ const FavReads = () => {
       <div className="mx-auto w-full max-w-3xl">
         <Reveal>
           <header className="mb-8">
-            <h2 className={`${instrumentSerif.className} text-paper text-4xl leading-none md:text-5xl`}>Fav Reads</h2>
+            <h2 className={`${instrumentSerif.className} text-paper text-4xl leading-none md:text-5xl`}>Reading</h2>
             <p className="text-paper-dim mt-4 max-w-md font-light">
               Books, essays and blogs that changed how I think, or that I just loved reading.
             </p>

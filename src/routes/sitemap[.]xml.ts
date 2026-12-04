@@ -28,11 +28,11 @@ export const Route = createFileRoute("/sitemap.xml")({
         const blogsLastMod = posts.length ? new Date(latestPostDate).toISOString() : new Date().toISOString()
         const urls = [
           urlEntry(`${siteUrl}/`, blogsLastMod),
-          urlEntry(`${siteUrl}/blogs`, blogsLastMod),
+          urlEntry(`${siteUrl}/writing`, blogsLastMod),
           urlEntry(`${siteUrl}/resume`, blogsLastMod),
           ...posts.map(post => {
             const lastModified = post.updatedAt || post.publishedAt || post.createdAt
-            return urlEntry(`${siteUrl}/blogs/${post.slug}`, lastModified)
+            return urlEntry(`${siteUrl}/writing/${post.slug}`, lastModified)
           }),
         ]
 

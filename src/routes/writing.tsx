@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router"
 
-export const Route = createFileRoute("/blogs")({
+export const Route = createFileRoute("/writing")({
   component: () => <Outlet />,
 })

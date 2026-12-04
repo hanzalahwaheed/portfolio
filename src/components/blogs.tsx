@@ -42,7 +42,7 @@ const mapPostsToArticles = (posts: Post[]): Article[] => {
 const BlogRow = ({ article }: { article: Article }) => {
   return (
     <Link
-      href={`/blogs/${article.slug}`}
+      href={`/writing/${article.slug}`}
       className="group border-hairline hover:bg-paper/[0.02] relative block border-t transition-colors last:border-b"
     >
       <div className="flex items-center gap-5 px-2 py-7 md:gap-6">
@@ -96,14 +96,14 @@ const Blogs = ({ posts, error = false }: { posts: Post[]; error?: boolean }) => 
         <Reveal>
           <header className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className={`${instrumentSerif.className} text-paper text-4xl leading-none md:text-5xl`}>writing</h2>
+              <h2 className={`${instrumentSerif.className} text-paper text-4xl leading-none md:text-5xl`}>Writing</h2>
               <p className="text-paper-dim mt-4 max-w-md font-light">
                 I mostly write about tech and some personal thoughts on stuff I read.
               </p>
             </div>
 
             <Link
-              href="/blogs"
+              href="/writing"
               className="font-ui group text-brass hover:border-brass hover:text-paper flex items-center gap-1.5 border-b border-transparent pb-1 text-[0.7rem] tracking-[0.25em] uppercase transition-colors"
             >
               View all

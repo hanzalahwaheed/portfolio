@@ -9,7 +9,7 @@ interface BlogCardProps {
 export function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
-      href={`/blogs/${post.slug}`}
+      href={`/writing/${post.slug}`}
       className="group border-gold-dust/25 hover:border-gold-dust/70 relative block border-t py-9 transition-colors duration-300 first:border-t-0"
     >
       <div className="flex flex-col gap-4">
