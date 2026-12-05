@@ -106,12 +106,16 @@ function routerFor(loaderData?: unknown) {
 }
 
 function renderComponent(element: ReactElement) {
-  return renderToStaticMarkup(createElement(RouterContextProvider, { router: routerFor() }, element))
+  return renderToStaticMarkup(createElement(RouterContextProvider, { router: routerFor() } as any, element))
 }
 
 function renderRoute(route: any, loaderData: unknown) {
   return renderToStaticMarkup(
-    createElement(RouterContextProvider, { router: routerFor(loaderData) }, createElement(route.options.component)),
+    createElement(
+      RouterContextProvider,
+      { router: routerFor(loaderData) } as any,
+      createElement(route.options.component),
+    ),
   )
 }
 
@@ -162,14 +166,14 @@ test("legacy blog requests redirect once, including trailing slashes", () => {
 // fails_when=canonical discovery URLs retain the legacy path; why_new=hero tests do not exercise route metadata;
 // seam=none
 test("writing metadata and sitemap use canonical URLs", async () => {
-  const head = WritingIndexRoute.options.head?.({} as any)
+  const head = (WritingIndexRoute.options.head as any)?.({} as any)
   assert.deepEqual(head?.links, [{ rel: "canonical", href: "https://hanzalahwaheed.com/writing" }])
   assert.equal(
     head?.meta?.find((entry: any) => entry.property === "og:url")?.content,
     "https://hanzalahwaheed.com/writing",
   )
 
-  const getSitemap = SitemapRoute.options.server?.handlers?.GET
+  const getSitemap = (SitemapRoute.options.server?.handlers as any)?.GET
   assert.equal(typeof getSitemap, "function")
   postsResult = [summary]
   const response = await getSitemap!({} as any)
@@ -190,7 +194,7 @@ test("writing metadata and sitemap use canonical URLs", async () => {
 // fails_when=private posts render or canonical fields use legacy URLs; why_new=no post-route behavior tests;
 // seam=none
 test("post loading and structured metadata follow publication and URL contracts", async () => {
-  const loader = WritingPostRoute.options.loader
+  const loader = WritingPostRoute.options.loader as any
   assert.equal(typeof loader, "function")
   for (const result of [null, { ...post, published: false }]) {
     postResult = result
@@ -203,7 +207,7 @@ test("post loading and structured metadata follow publication and URL contracts"
   postResult = post
   assert.equal(await loader!({ params: { slug: post.slug } } as any), post)
   assert.deepEqual(WritingPostRoute.options.head?.({ loaderData: undefined } as any), {})
-  const head = WritingPostRoute.options.head?.({ loaderData: post } as any)
+  const head = (WritingPostRoute.options.head as any)?.({ loaderData: post } as any)
   assert.deepEqual(head?.links, [{ rel: "canonical", href: "https://hanzalahwaheed.com/writing/useful-post" }])
   assert.equal(
     head?.meta?.find((entry: any) => entry.property === "og:image")?.content,
@@ -232,7 +236,7 @@ test("social image routes resolve covers and fallbacks", async () => {
     [OpenGraphImageRoute, "opengraph-image"],
     [TwitterImageRoute, "twitter-image"],
   ] as const) {
-    const handler = route.options.server?.handlers?.GET
+    const handler = (route.options.server?.handlers as any)?.GET
     assert.equal(typeof handler, "function")
     const request = new Request(`https://hanzalahwaheed.com/writing/useful-post/${path}`)
 

@@ -115,7 +115,20 @@ const AutoResizeTextarea = forwardRef<
     defaultValue?: string
   }
 >(function AutoResizeTextarea(
-  { value, onChange, onPaste, onDrop, onDragOver, minRows = 1, className = "", placeholder, name, id, required, defaultValue },
+  {
+    value,
+    onChange,
+    onPaste,
+    onDrop,
+    onDragOver,
+    minRows = 1,
+    className = "",
+    placeholder,
+    name,
+    id,
+    required,
+    defaultValue,
+  },
   ref,
 ) {
   const innerRef = useRef<HTMLTextAreaElement>(null)

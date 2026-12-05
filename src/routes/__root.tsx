@@ -1,6 +1,6 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router"
 import { useEffect } from "react"
-import appCss from "../styles.css?url"
+import appCss from "@/styles.css?url"
 import { heroInitScript, heroStyles } from "@/lib/hero-themes"
 
 export const Route = createRootRoute({

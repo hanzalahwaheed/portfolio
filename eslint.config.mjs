@@ -37,6 +37,28 @@ const eslintConfig = [
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            { name: "next", message: "This app runs on TanStack Start. Do not import Next.js modules." },
+            { name: "next/image", message: "Use @/components/app-image." },
+            { name: "next/link", message: "Use @/components/app-link." },
+          ],
+          patterns: [
+            { group: ["next/*"], message: "This app runs on TanStack Start. Do not import Next.js modules." },
+            {
+              group: ["../*", "../../*", "../../../*"],
+              message: "Import through the @/ alias instead of a parent-relative path.",
+            },
+            {
+              group: ["**/admin-auth.server", "**/admin-auth.server.ts"],
+              message:
+                'Server-only helper. Load it with `await import("@/lib/admin-auth.server")` inside the handler so it stays out of client bundles.',
+            },
+          ],
+        },
+      ],
     },
   },
 ]

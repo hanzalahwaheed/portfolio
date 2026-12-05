@@ -6,7 +6,7 @@ import GitHubCalendar from "./github-calendar"
 import OssContributions from "./oss-contributions"
 import { instrumentSerif } from "@/lib/fonts"
 
-import { workExperiences, personalDetails, WorkExperience } from "../config"
+import { workExperiences, personalDetails, WorkExperience } from "@/config"
 
 const WorkEntry = ({ experience }: { experience: WorkExperience }) => (
   <Reveal>

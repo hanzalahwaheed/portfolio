@@ -4,7 +4,7 @@ import SectionHeading from "@/components/section-heading"
 import { ArrowUpRight, ChevronRight } from "lucide-react"
 import { instrumentSerif } from "@/lib/fonts"
 
-import { builds, type Build } from "../config"
+import { builds, type Build } from "@/config"
 
 const BuildItem = ({ build }: { build: Build }) => (
   <Reveal as="li">

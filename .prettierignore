@@ -6,3 +6,6 @@ drizzle
 .wrangler
 public/_headers
 src/routeTree.gen.ts
+.agents/skills
+.claude
+prompts

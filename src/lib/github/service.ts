@@ -1,6 +1,6 @@
 import { GitHubSearchIssueItem, GitHubSearchResponse, Contribution } from "./types"
 import { transformToContribution } from "./transformers"
-import { handleApiResponse } from "../api-client"
+import { handleApiResponse } from "@/lib/api-client"
 import { toRateLimitError } from "./errors"
 
 /**

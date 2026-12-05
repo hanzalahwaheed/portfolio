@@ -3,9 +3,7 @@ import test from "node:test"
 import { runInNewContext } from "node:vm"
 import { heroInitScript } from "@/lib/hero-themes"
 
-function renderDocument(
-  storage: { getItem: () => string | null; setItem: (key: string, value: string) => void },
-) {
+function renderDocument(storage: { getItem: () => string | null; setItem: (key: string, value: string) => void }) {
   const attributes = new Map<string, string>()
   runInNewContext(heroInitScript, {
     localStorage: storage,

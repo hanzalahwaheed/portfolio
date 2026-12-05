@@ -1,5 +1,5 @@
 import { techIcons, type TechIconName } from "@/components/icons/tech-icon-data"
-import { techGroups } from "../config"
+import { techGroups } from "@/config"
 import { cn } from "@/lib/utils"
 
 const TechIcon = ({ name, className }: { name: TechIconName; className?: string }) => {

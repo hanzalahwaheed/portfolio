@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "@/components/app-link"
 import { instrumentSerif } from "@/lib/fonts"
 
-import { ossContributions as staticContributions, OSSContribution, personalDetails } from "../config"
+import { ossContributions as staticContributions, OSSContribution, personalDetails } from "@/config"
 import { handleApiResponse } from "@/lib/api-client"
 
 const OSSTimelineItem = ({ contribution, isLast }: { contribution: OSSContribution; isLast: boolean }) => {
