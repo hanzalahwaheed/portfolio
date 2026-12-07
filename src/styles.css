@@ -16,6 +16,27 @@
   --background-custom: #f5f5f5;
   --foreground-custom: #333333;
   --font-newsreader: "Newsreader", Georgia, serif;
+  --nav-surface: rgba(255, 255, 255, 0.1);
+  --nav-text: #ffffff;
+  --nav-hover: #e8d9b8;
+  --nav-cta: #ffffff;
+  --nav-cta-text: #000000;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --ink: #f4efe4;
+  --ink-raised: #ebe4d5;
+  --cream: #1c1914;
+  --cream-dim: #4f483b;
+  --faint: #6b6352;
+  --hairline: rgba(28, 25, 20, 0.14);
+  --nav-surface: rgba(244, 239, 228, 0.75);
+  --nav-text: var(--cream);
+  --nav-hover: var(--brass);
+  --nav-cta: var(--cream);
+  --nav-cta-text: var(--ink);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -35,6 +56,11 @@
   --color-faint: var(--faint);
   --color-brass: var(--brass);
   --color-hairline: var(--hairline);
+  --color-nav-surface: var(--nav-surface);
+  --color-nav-text: var(--nav-text);
+  --color-nav-hover: var(--nav-hover);
+  --color-nav-cta: var(--nav-cta);
+  --color-nav-cta-text: var(--nav-cta-text);
   --font-sans: var(--font-newsreader);
   --font-ui: "Instrument Sans", sans-serif;
   --animate-fade-up: fade-up 300ms ease-out both;
@@ -153,7 +179,7 @@ body::after {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(237, 230, 214, 0.05);
+  background: color-mix(in srgb, var(--cream) 5%, transparent);
   border-radius: 3px;
 }
 
@@ -169,7 +195,7 @@ body::after {
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--brass) 35%, transparent) rgba(237, 230, 214, 0.05);
+  scrollbar-color: color-mix(in srgb, var(--brass) 35%, transparent) color-mix(in srgb, var(--cream) 5%, transparent);
 }
 
 .markdown-content :not(pre) > code {
@@ -204,11 +230,15 @@ body::after {
     linear-gradient(to bottom, var(--ink) 0%, transparent 30%),
     radial-gradient(
       ellipse 85% 120% at 50% 125%,
-      color-mix(in srgb, var(--brass) 75%, transparent) 0%,
-      color-mix(in srgb, var(--brass) 28%, transparent) 42%,
+      color-mix(in srgb, var(--aurora) 75%, transparent) 0%,
+      color-mix(in srgb, var(--aurora) 28%, transparent) 42%,
       transparent 78%
     ),
     radial-gradient(ellipse 50% 95% at 4% 115%, color-mix(in srgb, #7b5cc4 50%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 50% 85% at 97% 112%, color-mix(in srgb, var(--brass) 40%, transparent) 0%, transparent 70%),
+    radial-gradient(
+      ellipse 50% 85% at 97% 112%,
+      color-mix(in srgb, var(--aurora) 40%, transparent) 0%,
+      transparent 70%
+    ),
     var(--ink);
 }

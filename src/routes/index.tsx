@@ -8,6 +8,7 @@ import MoreBelow from "@/components/more-below"
 import Blogs from "@/components/blogs"
 import FavReads from "@/components/fav-reads"
 import Grind from "@/components/grind"
+import ThemeSwitcher from "@/components/theme-switcher"
 import { loadPosts } from "@/lib/blogs"
 import { socialLinks } from "@/config"
 
@@ -158,6 +159,7 @@ function Home() {
         <div className="flex h-56 flex-col items-center justify-center gap-3">
           <p className="text-paper-dim text-lg">Design and Development by Hanzalah Waheed</p>
           <p className="text-paper-dim uppercase">&copy; {currentYear}</p>
+          <ThemeSwitcher />
         </div>
       </footer>
     </>

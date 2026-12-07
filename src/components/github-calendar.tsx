@@ -10,7 +10,7 @@ interface GitHubCalendarProps {
   className?: string
 }
 
-const calendarTheme = { dark: ["rgba(237, 230, 214, 0.07)", "var(--brass)"] }
+const calendarTheme = { dark: ["color-mix(in srgb, var(--cream) 7%, transparent)", "var(--brass)"] }
 
 const GitHubCalendarComponent = ({ username, title, className = "" }: GitHubCalendarProps) => {
   const currentYear = new Date().getFullYear()

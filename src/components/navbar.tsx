@@ -42,41 +42,41 @@ const Navbar = () => {
         isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
       }`}
     >
-      <div className="min-h-8 rounded-xl bg-white/10 shadow-lg backdrop-blur-md">
+      <div className="bg-nav-surface min-h-8 rounded-xl shadow-lg backdrop-blur-md">
         <div className="flex items-center justify-center space-x-4 px-4 py-2">
           {/* Navigation Links */}
           <div className={`${instrumentSerif.className} flex items-center justify-center space-x-3 md:space-x-6`}>
             <button
               type="button"
               onClick={() => scrollToSection("about-me")}
-              className="cursor-pointer font-medium text-white transition-colors duration-200 hover:text-[#e8d9b8]"
+              className="text-nav-text hover:text-nav-hover cursor-pointer font-medium transition-colors duration-200"
             >
               Me
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("builds")}
-              className="hover:text-glow cursor-pointer font-medium text-white transition-colors duration-200"
+              className="hover:text-glow text-nav-text cursor-pointer font-medium transition-colors duration-200"
             >
               Builds
             </button>
             <NextLink
               href="/writing"
               target="_blank"
-              className="cursor-pointer font-medium text-white transition-colors duration-200 hover:text-[#e8d9b8]"
+              className="text-nav-text hover:text-nav-hover cursor-pointer font-medium transition-colors duration-200"
             >
               Writing
             </NextLink>
             <button
               type="button"
               onClick={() => scrollToSection("fav-reads")}
-              className="cursor-pointer font-medium text-white transition-colors duration-200 hover:text-[#e8d9b8]"
+              className="text-nav-text hover:text-nav-hover cursor-pointer font-medium transition-colors duration-200"
             >
               Reading
             </button>
             <NextLink
               href="/resume"
-              className="rounded-md bg-white px-2 font-medium text-black transition-colors duration-200"
+              className="bg-nav-cta text-nav-cta-text rounded-md px-2 font-medium transition-colors duration-200"
             >
               Resume
             </NextLink>

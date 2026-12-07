@@ -2,6 +2,7 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-r
 import { useEffect } from "react"
 import appCss from "@/styles.css?url"
 import { heroInitScript, heroStyles } from "@/lib/hero-themes"
+import { colorSchemeInitScript } from "@/lib/color-scheme"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -29,6 +30,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: colorSchemeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: heroInitScript }} />
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
