@@ -136,7 +136,7 @@ function Home() {
           </h1>
           <br />
           <h2 className={`${instrumentSerif.className} text-lg text-white md:text-xl`}>
-            Trying to understand how things work
+            Understanding how things work
           </h2>
           <div className="mt-8 flex items-center justify-center space-x-4">
             <Socials />
