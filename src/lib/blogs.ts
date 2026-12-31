@@ -157,7 +157,7 @@ export const updatePost = createServerFn({ method: "POST" })
       .update(posts)
       .set({
         ...values,
-        publishedAt: values.published ? new Date() : null,
+        publishedAt: values.published ? (existingPost[0]?.publishedAt ?? new Date()) : null,
         updatedAt: new Date(),
       })
       .where(eq(posts.id, id))
