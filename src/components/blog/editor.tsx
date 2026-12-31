@@ -324,6 +324,7 @@ export function Editor({ post, action }: EditorProps) {
       // Server functions signal success with a thrown redirect — follow it
       // instead of treating it as a failure.
       if (isRedirect(error)) {
+        await router.invalidate()
         await router.navigate(error.options)
         return
       }
