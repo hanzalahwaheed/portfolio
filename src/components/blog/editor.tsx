@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect, forwardRef } from "react"
+import { flushSync } from "react-dom"
 import { isRedirect, useRouter } from "@tanstack/react-router"
 import type { BlogPost as Post } from "@/lib/blogs"
 import Link from "@/components/app-link"
@@ -252,18 +253,15 @@ export function Editor({ post, action }: EditorProps) {
     }
     const start = textarea.selectionStart
     const end = textarea.selectionEnd
-    const before = content.slice(0, start)
-    const after = content.slice(end)
+    const before = textarea.value.slice(0, start)
+    const after = textarea.value.slice(end)
     const lead = before === "" || before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n"
     const trail = after.startsWith("\n") ? "" : "\n"
     const insertion = `${lead}${snippet}${trail}`
-    const next = before + insertion + after
-    setContent(next)
-    requestAnimationFrame(() => {
-      const pos = (before + insertion).length
-      textarea.focus()
-      textarea.setSelectionRange(pos, pos)
-    })
+    flushSync(() => setContent(before + insertion + after))
+    const pos = (before + insertion).length
+    textarea.focus()
+    textarea.setSelectionRange(pos, pos)
   }
 
   async function handleContentImageUpload(file: File) {
