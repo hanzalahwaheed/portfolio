@@ -19,15 +19,13 @@ export function BlogCard({ post }: BlogCardProps) {
           </div>
 
           <h2
-            className={`${instrumentSerif.className} text-rich-black dark:text-cream group-hover:text-deep-teal dark:group-hover:text-turquoise text-3xl leading-tight font-bold tracking-tight transition-colors duration-300 md:text-4xl`}
+            className={`${instrumentSerif.className} text-cream group-hover:text-turquoise text-3xl leading-tight font-bold tracking-tight transition-colors duration-300 md:text-4xl`}
           >
             {post.title}
           </h2>
 
           {post.excerpt && (
-            <p className="text-rich-black/70 dark:text-cream/70 line-clamp-2 max-w-2xl leading-relaxed font-light">
-              {post.excerpt}
-            </p>
+            <p className="text-cream/70 line-clamp-2 max-w-2xl leading-relaxed font-light">{post.excerpt}</p>
           )}
         </div>
       </div>
