@@ -38,7 +38,7 @@ File-based routes compile into `src/routeTree.gen.ts` (generated and tracked —
 Two kinds of route files:
 
 - **Page routes** use `createFileRoute(...)({ loader, head, component })`. Data is fetched in `loader` (calling a server fn) and read in the component via `Route.useLoaderData()`. `head` sets meta/links per route.
-- **API / non-HTML routes** (`api.upload.ts`, `sitemap[.]xml.ts`, `*-image.ts`, `robots[.]txt.ts`) use `createFileRoute(...)({ server: { handlers: { GET/POST: async ({ request }) => Response } } })` and return a raw `Response`.
+- **API / non-HTML routes** (`api.upload.ts`, `sitemap[.]xml.ts`, `*-image.ts`) use `createFileRoute(...)({ server: { handlers: { GET/POST: async ({ request }) => Response } } })` and return a raw `Response`.
 
 ### Server functions (the core data-access pattern)
 
@@ -77,7 +77,7 @@ The production D1 database is `portfolio-db`, bound as `DB`. Local dev uses the 
 - `src/routes/api.upload.ts` — validates uploads and writes them to `public/images/blogs` on the local filesystem. It works in local development but cannot write in the deployed Worker's read-only filesystem. `src/lib/r2.ts` is an unused S3-compatible R2 upload helper; do not describe the current route as R2-backed without integrating it.
 - `src/lib/cache.ts` — thin wrapper over the Workers Cache API (`caches.default`). It is a no-op in dev, where `caches` does not exist.
 - `src/lib/github/` — GitHub Search API client behind `/api/github-latest-contributions`. The Search API allows 10 requests per minute per IP without a token and 30 with one, so set the optional `GITHUB_TOKEN` env var (a PAT that needs public read access only). The route caches each result for an hour in memory and for a day in the Workers cache, and it serves the stale copy — or an empty list, which makes the client fall back to `ossContributions` in `src/config.ts` — when GitHub fails.
-- `src/lib/fonts.ts` — class-name objects for `instrumentSerif`, `newsreader`, and `uiSans`; matching font classes are in `src/styles.css`.
+- `src/lib/fonts.ts` — class-name object for `instrumentSerif`; the matching font class is in `src/styles.css`.
 - `src/config.ts` — primary static portfolio content (personal details, socials, fallback OSS contributions, work experience, builds, books), not all site content.
 - `src/components/app-image.tsx` / `app-link.tsx` — replacements for `next/image` and `next/link`; use these instead of Next equivalents.
 
@@ -89,9 +89,9 @@ The root document runs `heroInitScript` in the head before hydration and then ex
 
 ## Conventions
 
-- **Path aliases:** `@/*` and `#/*` both map to `src/*`. Use `@/` in imports (e.g. `@/lib/utils`, `@/components/ui`). No relative imports from parent dirs.
+- **Path aliases:** `@/*` and `#/*` both map to `src/*`. Use `@/` in imports (e.g. `@/lib/utils`). No relative imports from parent dirs.
 - **Prettier** (`.prettierrc`): no semicolons, double quotes, trailing commas, arrow parens avoided, 2-space, print width 120, LF.
-- **Components:** Shadcn UI ("new-york" style) is in `src/components/ui`; merge classes with `cn()` from `@/lib/utils`. Component names are PascalCase, while files are commonly kebab-case; follow each module's established default or named export style.
+- **Components:** Merge classes with `cn()` from `@/lib/utils`. Component names are PascalCase, while files are commonly kebab-case; follow each module's established default or named export style.
 - **Custom Tailwind colors:** `rich-black`, `olive-grey`, `turquoise`, `deep-teal`, and `cream`; `src/styles.css` also defines paper, brass, faint, and hero tokens.
 - `@typescript-eslint/no-explicit-any` is **off**, but prefer real types.
 - Do not add comments unless asked.

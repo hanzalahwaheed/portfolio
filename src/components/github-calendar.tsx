@@ -41,7 +41,7 @@ const GitHubCalendarComponent = ({ username, title, className = "" }: GitHubCale
         </div>
       </div>
 
-      <div className="github-calendar-wrapper custom-scrollbar text-paper-dim w-full overflow-x-auto pt-8 pb-2">
+      <div className="custom-scrollbar text-paper-dim w-full overflow-x-auto pt-8 pb-2">
         <Calendar
           username={username}
           year={selectedYear}

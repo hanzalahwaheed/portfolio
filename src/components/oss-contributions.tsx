@@ -39,7 +39,7 @@ const OSSTimelineItem = ({ contribution, isLast }: { contribution: OSSContributi
   )
 }
 
-export const OssContributions = () => {
+const OssContributions = () => {
   const [contributions, setContributions] = useState<OSSContribution[]>(staticContributions)
 
   useEffect(() => {

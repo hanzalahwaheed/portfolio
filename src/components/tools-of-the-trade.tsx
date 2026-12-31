@@ -45,5 +45,3 @@ export function ToolsOfTheTrade({ className }: { className?: string }) {
     </div>
   )
 }
-
-export default ToolsOfTheTrade

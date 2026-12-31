@@ -20,7 +20,6 @@ export function MinimalBlogContent({ post }: MinimalBlogContentProps) {
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [isHeaderVisible, setIsHeaderVisible] = useState(true)
   const [headerRevealed, setHeaderRevealed] = useState(false)
-  const contentRef = useRef<HTMLDivElement>(null)
   const lastScrollY = useRef(0)
 
   useEffect(() => {
@@ -217,7 +216,7 @@ export function MinimalBlogContent({ post }: MinimalBlogContentProps) {
         )}
 
         {/* Content */}
-        <article ref={contentRef}>
+        <article>
           <div
             className={`markdown-content prose prose-lg max-w-none font-sans font-light ${
               isDark ? "prose-invert text-neutral-300" : "text-neutral-700"

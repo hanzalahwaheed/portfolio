@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import Image from "@/components/app-image"
 import Link from "@/components/app-link"
 import Reveal from "@/components/reveal"
