@@ -64,11 +64,11 @@ function BlogIndexPage() {
       <div className="relative z-10 container mx-auto max-w-3xl px-6 py-16 md:py-24 lg:max-w-4xl">
         <header className="mb-14 flex flex-col gap-5 md:mb-20">
           <h1
-            className={`${instrumentSerif.className} text-rich-black dark:text-cream text-6xl leading-[0.95] font-bold tracking-tight md:text-7xl lg:text-8xl`}
+            className={`${instrumentSerif.className} text-cream text-6xl leading-[0.95] font-bold tracking-tight md:text-7xl lg:text-8xl`}
           >
             Writing
           </h1>
-          <p className="text-rich-black/70 dark:text-cream/70 max-w-xl text-lg font-light">
+          <p className="text-cream/70 max-w-xl text-lg font-light">
             Thoughts, ideas, and tutorials on building software.
           </p>
         </header>
