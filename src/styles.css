@@ -4,32 +4,22 @@
 
 :root {
   --ink: #0b0a08;
-  --ink-raised: #14120e;
   --cream: #ede6d6;
   --cream-dim: #a89f8c;
   --faint: #635c4d;
   --brass: #c9a870;
   --accent-tint: rgba(201, 168, 112, 0.08);
   --hairline: rgba(237, 230, 214, 0.12);
-  --background: #ffffff;
-  --foreground: #171717;
-  --background-custom: #f5f5f5;
-  --foreground-custom: #333333;
   --font-newsreader: "Newsreader", Georgia, serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-background-custom: var(--background-custom);
-  --color-foreground-custom: var(--foreground-custom);
   --color-rich-black: #2f2a24;
   --color-olive-grey: #7a7255;
   --color-turquoise: #4fe0d0;
   --color-deep-teal: #0b5964;
   --color-cream: #f2edc5;
   --color-ink: var(--ink);
-  --color-ink-raised: var(--ink-raised);
   --color-paper: var(--cream);
   --color-paper-dim: var(--cream-dim);
   --color-faint: var(--faint);
@@ -44,15 +34,6 @@
       opacity: 0;
       transform: translateY(4px);
     }
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --background-custom: #1a1a1a;
-    --foreground-custom: #e0e0e0;
   }
 }
 
@@ -110,18 +91,6 @@ body::after {
 
 .font-instrument-serif {
   font-family: "Instrument Serif", serif;
-}
-
-.font-newsreader {
-  font-family: "Newsreader", Georgia, serif;
-}
-
-.font-ui {
-  font-family: "Instrument Sans", sans-serif;
-}
-
-.grid-cols-53 {
-  grid-template-columns: repeat(53, minmax(0, 1fr));
 }
 
 /* Scroll reveal. The Reveal component adds .is-visible when in view. */

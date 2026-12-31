@@ -201,7 +201,7 @@ export const reads: Read[] = [
   },
 ]
 
-export type TechGroup = {
+type TechGroup = {
   label: string
   items: { name: string; icon: TechIconName }[]
 }

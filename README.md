@@ -5,7 +5,7 @@ A modern, highly customizable portfolio website built with the latest web techno
 ## 🌟 Features
 
 - **Modern Tech Stack**: Built with **Next.js 15**, **React 19**, and **TypeScript** for a robust and type-safe codebase.
-- **Styling**: Beautifully styled with **Tailwind CSS v4** and **Shadcn UI** components.
+- **Styling**: Beautifully styled with **Tailwind CSS v4**.
 - **Animations**: Smooth and engaging animations powered by **Framer Motion** and **Tailwind CSS Animate**.
 - **Centralized Configuration**: Easily customize the portfolio content (personal details, socials, projects, etc.) from a single config file.
 - **Database Integration**: Ready for database connections with **Drizzle ORM** and **PostgreSQL** (Neon).

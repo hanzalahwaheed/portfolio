@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwitterImageRouteImport } from './routes/twitter-image'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResumeInRouteImport } from './routes/resume-in'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as OpengraphImageRouteImport } from './routes/opengraph-image'
@@ -23,7 +22,6 @@ import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as ApiUploadRouteImport } from './routes/api.upload'
 import { Route as ApiGithubLatestContributionsRouteImport } from './routes/api.github-latest-contributions'
-import { Route as ApiGithubContributionsRouteImport } from './routes/api.github-contributions'
 import { Route as AdminNewRouteImport } from './routes/admin.new'
 import { Route as BlogsSlugTwitterImageRouteImport } from './routes/blogs.$slug.twitter-image'
 import { Route as BlogsSlugOpengraphImageRouteImport } from './routes/blogs.$slug.opengraph-image'
@@ -37,11 +35,6 @@ const TwitterImageRoute = TwitterImageRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResumeInRoute = ResumeInRouteImport.update({
@@ -100,11 +93,6 @@ const ApiGithubLatestContributionsRoute =
     path: '/api/github-latest-contributions',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiGithubContributionsRoute = ApiGithubContributionsRouteImport.update({
-  id: '/api/github-contributions',
-  path: '/api/github-contributions',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminNewRoute = AdminNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -134,11 +122,9 @@ export interface FileRoutesByFullPath {
   '/opengraph-image': typeof OpengraphImageRoute
   '/resume': typeof ResumeRoute
   '/resume-in': typeof ResumeInRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/twitter-image': typeof TwitterImageRoute
   '/admin/new': typeof AdminNewRoute
-  '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
   '/blogs/$slug': typeof BlogsSlugRouteWithChildren
@@ -154,11 +140,9 @@ export interface FileRoutesByTo {
   '/opengraph-image': typeof OpengraphImageRoute
   '/resume': typeof ResumeRoute
   '/resume-in': typeof ResumeInRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/twitter-image': typeof TwitterImageRoute
   '/admin/new': typeof AdminNewRoute
-  '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
   '/blogs/$slug': typeof BlogsSlugRouteWithChildren
@@ -176,11 +160,9 @@ export interface FileRoutesById {
   '/opengraph-image': typeof OpengraphImageRoute
   '/resume': typeof ResumeRoute
   '/resume-in': typeof ResumeInRoute
-  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/twitter-image': typeof TwitterImageRoute
   '/admin/new': typeof AdminNewRoute
-  '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/github-latest-contributions': typeof ApiGithubLatestContributionsRoute
   '/api/upload': typeof ApiUploadRoute
   '/blogs/$slug': typeof BlogsSlugRouteWithChildren
@@ -199,11 +181,9 @@ export interface FileRouteTypes {
     | '/opengraph-image'
     | '/resume'
     | '/resume-in'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/twitter-image'
     | '/admin/new'
-    | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
     | '/blogs/$slug'
@@ -219,11 +199,9 @@ export interface FileRouteTypes {
     | '/opengraph-image'
     | '/resume'
     | '/resume-in'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/twitter-image'
     | '/admin/new'
-    | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
     | '/blogs/$slug'
@@ -240,11 +218,9 @@ export interface FileRouteTypes {
     | '/opengraph-image'
     | '/resume'
     | '/resume-in'
-    | '/robots.txt'
     | '/sitemap.xml'
     | '/twitter-image'
     | '/admin/new'
-    | '/api/github-contributions'
     | '/api/github-latest-contributions'
     | '/api/upload'
     | '/blogs/$slug'
@@ -262,10 +238,8 @@ export interface RootRouteChildren {
   OpengraphImageRoute: typeof OpengraphImageRoute
   ResumeRoute: typeof ResumeRoute
   ResumeInRoute: typeof ResumeInRoute
-  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TwitterImageRoute: typeof TwitterImageRoute
-  ApiGithubContributionsRoute: typeof ApiGithubContributionsRoute
   ApiGithubLatestContributionsRoute: typeof ApiGithubLatestContributionsRoute
   ApiUploadRoute: typeof ApiUploadRoute
 }
@@ -284,13 +258,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resume-in': {
@@ -370,13 +337,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGithubLatestContributionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/github-contributions': {
-      id: '/api/github-contributions'
-      path: '/api/github-contributions'
-      fullPath: '/api/github-contributions'
-      preLoaderRoute: typeof ApiGithubContributionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/new': {
       id: '/admin/new'
       path: '/new'
@@ -454,10 +414,8 @@ const rootRouteChildren: RootRouteChildren = {
   OpengraphImageRoute: OpengraphImageRoute,
   ResumeRoute: ResumeRoute,
   ResumeInRoute: ResumeInRoute,
-  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TwitterImageRoute: TwitterImageRoute,
-  ApiGithubContributionsRoute: ApiGithubContributionsRoute,
   ApiGithubLatestContributionsRoute: ApiGithubLatestContributionsRoute,
   ApiUploadRoute: ApiUploadRoute,
 }
